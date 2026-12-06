@@ -10,9 +10,10 @@ A lightweight Chrome Extension (Manifest V3) that automatically skips in-video s
 - **Native Progress Bar Markers & Toast Notifications**: Renders color-coded segment markers seamlessly inside YouTube's progress bar track and displays a compact in-player toast with an **Undo** button.
 - **Statistics**: Tracks total segments skipped, ads skipped, and estimated time saved.
 
-## Installation (Chrome Developer Mode)
-1. Clone or download this repository.
-2. Open Google Chrome and navigate to `chrome://extensions/`.
-3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the project folder.
-5. Open or reload YouTube and click the **YT Skip Pro** toolbar icon to customize your preferences.
+## Installation
+1. Download the latest `yt-skip-pro-v*.zip` from the [**Releases**](https://github.com/marsel-hash/yt-skip-pro/releases) page.
+2. Extract the downloaded `.zip` file to a folder on your computer.
+3. Open Google Chrome and navigate to `chrome://extensions/`.
+4. Enable **Developer mode** in the top-right corner.
+5. Click **Load unpacked** and select the extracted folder (containing `manifest.json`).
+6. Open or reload YouTube and click the **YT Skip Pro** toolbar icon to customize your preferences.
