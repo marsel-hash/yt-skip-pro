@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,10 +13,10 @@
         <img src="icons/icon48.png" alt="Logo" class="brand-icon" />
         <div>
           <h1 class="brand-title">YT Skip Pro</h1>
-          <span id="statusBadge" class="status-badge">Aktif</span>
+          <span id="statusBadge" class="status-badge">Active</span>
         </div>
       </div>
-      <label class="switch" title="Aktifkan atau nonaktifkan ekstensi">
+      <label class="switch" title="Enable or disable extension">
         <input type="checkbox" id="enabledToggle" />
         <span class="slider"></span>
       </label>
@@ -25,50 +25,50 @@
     <section class="stats-grid">
       <div class="stat-card">
         <span id="statSegments" class="stat-value">0</span>
-        <span class="stat-label">Sponsor Di-skip</span>
+        <span class="stat-label">Sponsors Skipped</span>
       </div>
       <div class="stat-card">
         <span id="statAds" class="stat-value">0</span>
-        <span class="stat-label">Iklan Di-skip</span>
+        <span class="stat-label">Ads Skipped</span>
       </div>
       <div class="stat-card">
-        <span id="statTime" class="stat-value">0d</span>
-        <span class="stat-label">Waktu Dihemat</span>
+        <span id="statTime" class="stat-value">0s</span>
+        <span class="stat-label">Time Saved</span>
       </div>
     </section>
 
     <section class="card video-card">
       <div class="card-header">
-        <span class="card-title">Video Saat Ini</span>
-        <button id="refreshBtn" class="btn-ghost" type="button">Cek Ulang</button>
+        <span class="card-title">Current Video</span>
+        <button id="refreshBtn" class="btn-ghost" type="button">Refresh</button>
       </div>
-      <div id="videoStatus" class="video-status">Memeriksa tab YouTube...</div>
+      <div id="videoStatus" class="video-status">Checking YouTube tab...</div>
       <ul id="segmentList" class="segment-list"></ul>
     </section>
 
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Fitur Utama</span>
+        <span class="card-title">Features</span>
       </div>
       <div class="toggle-list">
         <label class="toggle-row">
-          <span>Auto Skip Sponsor & Promosi</span>
+          <span>Auto-Skip Sponsors & Promos</span>
           <input type="checkbox" id="skipSponsorsToggle" class="mini-check" />
         </label>
         <label class="toggle-row">
-          <span>Auto Skip Iklan Player YouTube</span>
+          <span>Auto-Skip YouTube Player Ads</span>
           <input type="checkbox" id="skipYoutubeAdsToggle" class="mini-check" />
         </label>
         <label class="toggle-row">
-          <span>Sembunyikan Banner & Feed Iklan</span>
+          <span>Hide Ad Banners & Feed Promos</span>
           <input type="checkbox" id="hideAdBannersToggle" class="mini-check" />
         </label>
         <label class="toggle-row">
-          <span>Penanda Warna di Progress Bar</span>
+          <span>Progress Bar Segment Markers</span>
           <input type="checkbox" id="showProgressMarkersToggle" class="mini-check" />
         </label>
         <label class="toggle-row">
-          <span>Notifikasi Skip di Video</span>
+          <span>In-Player Skip Toast</span>
           <input type="checkbox" id="showToastToggle" class="mini-check" />
         </label>
       </div>
@@ -76,7 +76,7 @@
 
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Kategori Segmen Dalam Video</span>
+        <span class="card-title">In-Video Segment Categories</span>
       </div>
       <div class="category-grid">
         <label class="cat-item">
@@ -87,7 +87,7 @@
         <label class="cat-item">
           <input type="checkbox" data-cat="selfpromo" />
           <span class="dot" style="background: #eab308"></span>
-          <span>Promosi Diri</span>
+          <span>Self-Promotion</span>
         </label>
         <label class="cat-item">
           <input type="checkbox" data-cat="interaction" />
@@ -112,19 +112,19 @@
         <label class="cat-item">
           <input type="checkbox" data-cat="music_offtopic" />
           <span class="dot" style="background: #f97316"></span>
-          <span>Non-Musik</span>
+          <span>Non-Music</span>
         </label>
         <label class="cat-item">
           <input type="checkbox" data-cat="filler" />
           <span class="dot" style="background: #8b5cf6"></span>
-          <span>Filler/OOT</span>
+          <span>Filler/Tangent</span>
         </label>
       </div>
     </section>
 
     <footer class="footer">
       <span class="footer-note">Powered by SponsorBlock API</span>
-      <button id="resetStatsBtn" class="btn-ghost danger" type="button">Reset Statistik</button>
+      <button id="resetStatsBtn" class="btn-ghost danger" type="button">Reset Stats</button>
     </footer>
   </div>
 

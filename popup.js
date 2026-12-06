@@ -43,15 +43,15 @@ const els = {
 
 function formatTimeSaved(totalSeconds) {
   const s = Math.max(0, Math.round(totalSeconds));
-  if (s < 60) return `${s}d`;
+  if (s < 60) return `${s}s`;
   const mins = Math.floor(s / 60);
   if (mins < 60) {
     const rem = s % 60;
-    return rem > 0 ? `${mins}m ${rem}d` : `${mins}m`;
+    return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`;
   }
   const hrs = Math.floor(mins / 60);
   const remMins = mins % 60;
-  return remMins > 0 ? `${hrs}j ${remMins}m` : `${hrs}j`;
+  return remMins > 0 ? `${hrs}h ${remMins}m` : `${hrs}h`;
 }
 
 function formatTimestamp(seconds) {
@@ -64,7 +64,7 @@ function formatTimestamp(seconds) {
 }
 
 function renderStatusBadge(enabled) {
-  els.statusBadge.textContent = enabled ? "Aktif" : "Nonaktif";
+  els.statusBadge.textContent = enabled ? "Active" : "Disabled";
   els.statusBadge.classList.toggle("off", !enabled);
 }
 
@@ -115,23 +115,23 @@ async function refreshPageStatus() {
   els.segmentList.textContent = "";
 
   if (!tab || !tab.id || !tab.url || !tab.url.includes("youtube.com")) {
-    els.videoStatus.textContent = "Buka video YouTube untuk melihat segmen sponsor.";
+    els.videoStatus.textContent = "Open a YouTube video to inspect sponsor segments.";
     return;
   }
 
   try {
     const res = await chrome.tabs.sendMessage(tab.id, { type: "GET_PAGE_STATUS" });
     if (!res || !res.isYouTubeVideo) {
-      els.videoStatus.textContent = "Tidak ada video yang sedang diputar.";
+      els.videoStatus.textContent = "No active video detected.";
       return;
     }
 
     if (res.segments.length === 0) {
-      els.videoStatus.textContent = `Video ${res.videoId}: Tidak ada segmen sponsor yang dilaporkan.`;
+      els.videoStatus.textContent = `Video ${res.videoId}: No sponsor segments reported.`;
       return;
     }
 
-    els.videoStatus.textContent = `Video ${res.videoId}: ${res.segments.length} segmen terdeteksi`;
+    els.videoStatus.textContent = `Video ${res.videoId}: ${res.segments.length} segment(s) detected`;
     for (const seg of res.segments) {
       const li = document.createElement("li");
       li.className = "segment-item";
@@ -158,7 +158,7 @@ async function refreshPageStatus() {
       els.segmentList.appendChild(li);
     }
   } catch {
-    els.videoStatus.textContent = "Muat ulang tab YouTube agar ekstensi terhubung.";
+    els.videoStatus.textContent = "Reload the YouTube tab to connect the extension.";
   }
 }
 

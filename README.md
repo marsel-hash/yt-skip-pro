@@ -1,18 +1,18 @@
-# YT Skip Pro — Auto Skip Sponsor & Iklan YouTube
+# YT Skip Pro — YouTube Auto-Skip Sponsor & Ads
 
-Ekstensi Chrome (Manifest V3) untuk melewati segmen sponsor, promosi dalam video, intro/outro, pengingat subscribe, dan iklan YouTube secara otomatis.
+A lightweight Chrome Extension (Manifest V3) that automatically skips in-video sponsor segments, self-promotions, intros/outros, interaction reminders, and YouTube ads.
 
-## Fitur
-- **Auto Skip Sponsor & Promosi Dalam Video** (menggunakan SponsorBlock API berbasis hash SHA-256 yang menjaga privasi).
-- **Filter Kategori Lengkap**: Sponsor, Promosi Diri, Pengingat Subscribe/Like, Intro, Outro, Preview/Recap, Bagian Non-Musik, dan Filler/OOT.
-- **Auto Skip Iklan Player YouTube**: Otomatis mengklik tombol *Skip Ad*, mempercepat & membisukan iklan yang belum bisa dilewati, serta menutup *overlay* iklan.
-- **Sembunyikan Banner & Feed Iklan**: Menghilangkan kartu iklan di beranda, pencarian, kolom samping, serta banner promo.
-- **Penanda Progress Bar & Notifikasi Toast**: Menampilkan posisi segmen sponsor di timeline video dan tombol **Batalkan** jika ingin menonton kembali bagian yang dilewati.
-- **Statistik**: Menghitung jumlah segmen, iklan, dan total waktu yang berhasil dihemat.
+## Features
+- **Auto-Skip Sponsors & In-Video Promos**: Uses the privacy-preserving SponsorBlock API (SHA-256 hash prefix lookup) to detect and skip or mute sponsored segments automatically.
+- **Granular Segment Categories**: Toggle skipping for Sponsor, Self-Promotion, Subscribe/Like Reminders, Intro, Outro, Preview/Recap, Non-Music Sections, and Filler/Tangent.
+- **Auto-Skip YouTube Player Ads**: Automatically clicks Skip Ad buttons, mutes and fast-forwards unskippable ad segments, and dismisses overlay ads.
+- **Hide Ad Banners & Feed Promos**: Removes feed, search, companion, and banner ads across YouTube.
+- **Native Progress Bar Markers & Toast Notifications**: Renders color-coded segment markers seamlessly inside YouTube's progress bar track and displays a compact in-player toast with an **Undo** button.
+- **Statistics**: Tracks total segments skipped, ads skipped, and estimated time saved.
 
-## Cara Pasang di Google Chrome
-1. Buka Google Chrome dan ketik `chrome://extensions/` di address bar.
-2. Aktifkan **Developer mode** (Mode pengembang) di pojok kanan atas.
-3. Klik **Load unpacked** (Muat yang belum dibuka paketnya).
-4. Pilih folder `d:\extension yt`.
-5. Buka atau muat ulang halaman YouTube, lalu klik ikon **YT Skip Pro** di toolbar Chrome untuk mengatur preferensi.
+## Installation (Chrome Developer Mode)
+1. Clone or download this repository.
+2. Open Google Chrome and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** in the top-right corner.
+4. Click **Load unpacked** and select the project folder.
+5. Open or reload YouTube and click the **YT Skip Pro** toolbar icon to customize your preferences.

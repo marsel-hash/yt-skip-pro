@@ -20,13 +20,13 @@
 
   const CATEGORY_META = {
     sponsor: { label: "Sponsor", color: "#22c55e" },
-    selfpromo: { label: "Promosi Diri", color: "#eab308" },
-    interaction: { label: "Pengingat Subscribe/Like", color: "#a855f7" },
+    selfpromo: { label: "Self-Promotion", color: "#eab308" },
+    interaction: { label: "Interaction Reminder", color: "#a855f7" },
     intro: { label: "Intro", color: "#06b6d4" },
     outro: { label: "Outro", color: "#3b82f6" },
     preview: { label: "Preview / Recap", color: "#0ea5e9" },
-    music_offtopic: { label: "Bagian Non-Musik", color: "#f97316" },
-    filler: { label: "Filler / OOT", color: "#8b5cf6" }
+    music_offtopic: { label: "Non-Music", color: "#f97316" },
+    filler: { label: "Filler / Tangent", color: "#8b5cf6" }
   };
 
   const SKIP_BUTTON_SELECTORS = [
@@ -125,10 +125,10 @@
 
   function formatDuration(seconds) {
     const s = Math.max(0, Math.round(seconds));
-    if (s < 60) return `${s}d`;
+    if (s < 60) return `${s}s`;
     const mins = Math.floor(s / 60);
     const rem = s % 60;
-    return rem > 0 ? `${mins}m ${rem}d` : `${mins}m`;
+    return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`;
   }
 
   function showSkipToast(text, undoCallback = null) {
@@ -158,7 +158,7 @@
       const undoBtn = document.createElement("button");
       undoBtn.type = "button";
       undoBtn.className = "ytps-toast-undo";
-      undoBtn.textContent = "Batalkan";
+      undoBtn.textContent = "Undo";
       undoBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         undoCallback();
@@ -277,7 +277,7 @@
             activeMuteSegmentUUID = uuid;
             video.muted = true;
             const meta = CATEGORY_META[seg.category] || { label: seg.category };
-            showSkipToast(`Audio dibisukan: ${meta.label}`, () => {
+            showSkipToast(`Muted: ${meta.label}`, () => {
               bypassedUUIDs.add(uuid);
               restoreMuteIfNeeded(video);
             });
@@ -301,7 +301,7 @@
 
         const meta = CATEGORY_META[seg.category] || { label: seg.category };
         showSkipToast(
-          `${meta.label} dilewati (${formatDuration(saved)})`,
+          `${meta.label} skipped (${formatDuration(saved)})`,
           () => {
             bypassedUUIDs.add(uuid);
             video.currentTime = start;
@@ -406,7 +406,7 @@
           video && Number.isFinite(video.duration) && video.duration > 0
             ? Math.min(video.duration, 30)
             : 5;
-        showSkipToast("Iklan YouTube dilewati otomatis");
+        showSkipToast("YouTube ad skipped");
         try {
           chrome.runtime.sendMessage({
             type: "RECORD_SKIP",

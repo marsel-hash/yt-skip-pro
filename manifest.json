@@ -3,7 +3,7 @@
   "name": "YT Auto Skip Sponsor & Ads",
   "short_name": "YT Skip Pro",
   "version": "1.0.0",
-  "description": "Otomatis melewati segmen sponsor, promosi dalam video, intro/outro, pengingat subscribe, dan iklan YouTube layaknya YT Premium.",
+  "description": "Automatically skip YouTube sponsors, in-video promotions, intros/outros, interaction reminders, and ads.",
   "permissions": [
     "storage"
   ],
