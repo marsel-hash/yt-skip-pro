@@ -1,7 +1,7 @@
 <div align="center">
   <img src="icons/icon128.png" alt="YT Skip Pro Logo" width="84" />
   <h1>YT Skip Pro — YouTube Ad Blocker &amp; Sponsor Skipper</h1>
-  <p><strong>Block YouTube ads before they play and automatically skip in-video sponsors, self-promotions, intros/outros, and reminders — 100% free &amp; open-source.</strong></p>
+  <p><strong>Block YouTube ads before they play and automatically skip in-video sponsors, self-promotions, intros/outros, and reminders 100% free &amp; open-source.</strong></p>
 
   <p>
     <a href="https://github.com/marsel-hash/yt-skip-pro/releases">
