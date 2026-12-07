@@ -1,7 +1,7 @@
 const DEFAULT_SETTINGS = {
   enabled: true,
   skipSponsors: true,
-  skipYoutubeAds: true,
+  skipYoutubeAds: false,
   blockYoutubeAds: true,
   hideAdBanners: true,
   showToast: true,
@@ -156,6 +156,9 @@ chrome.runtime.onInstalled.addListener(async () => {
       ...(existingSync.categories || {})
     }
   };
+  if (mergedSettings.blockYoutubeAds && mergedSettings.skipYoutubeAds) {
+    mergedSettings.skipYoutubeAds = false;
+  }
   await chrome.storage.sync.set(mergedSettings);
 
   const existingLocal = await chrome.storage.local.get(null);

@@ -2,7 +2,7 @@
   const DEFAULT_SETTINGS = {
     enabled: true,
     skipSponsors: true,
-    skipYoutubeAds: true,
+    skipYoutubeAds: false,
     blockYoutubeAds: true,
     hideAdBanners: true,
     showToast: true,
@@ -347,7 +347,7 @@
   }
 
   function handleYouTubeAds() {
-    if (!settings.enabled || !settings.skipYoutubeAds) {
+    if (!settings.enabled || (!settings.skipYoutubeAds && !settings.blockYoutubeAds)) {
       if (inAdSession) {
         const video = getVideoElement();
         if (video) {
@@ -559,7 +559,7 @@
 
     // Watch DOM and player class attribute for immediate ad suppression
     const observer = new MutationObserver(() => {
-      if (settings.enabled && settings.skipYoutubeAds) {
+      if (settings.enabled && (settings.skipYoutubeAds || settings.blockYoutubeAds)) {
         const player = getPlayerContainer();
         if (isAdPlaying(player)) {
           handleYouTubeAds();
@@ -662,6 +662,10 @@
       };
     } catch {
       settings = structuredClone(DEFAULT_SETTINGS);
+    }
+
+    if (settings.blockYoutubeAds && settings.skipYoutubeAds) {
+      settings.skipYoutubeAds = false;
     }
 
     applyBannerHidingClass();

@@ -1,7 +1,7 @@
 const DEFAULT_SETTINGS = {
   enabled: true,
   skipSponsors: true,
-  skipYoutubeAds: true,
+  skipYoutubeAds: false,
   blockYoutubeAds: true,
   hideAdBanners: true,
   showToast: true,
@@ -92,6 +92,10 @@ async function loadSettings() {
       ...(stored.categories || {})
     }
   };
+
+  if (settings.blockYoutubeAds && settings.skipYoutubeAds) {
+    settings.skipYoutubeAds = false;
+  }
 
   els.enabledToggle.checked = Boolean(settings.enabled);
   els.skipSponsorsToggle.checked = Boolean(settings.skipSponsors);
@@ -216,10 +220,28 @@ function bindEvents() {
     await chrome.storage.sync.set({ enabled });
   });
 
+  els.blockYoutubeAdsToggle.addEventListener("change", async () => {
+    const blockOn = els.blockYoutubeAdsToggle.checked;
+    if (blockOn) {
+      els.skipYoutubeAdsToggle.checked = false;
+      await chrome.storage.sync.set({ blockYoutubeAds: true, skipYoutubeAds: false });
+    } else {
+      await chrome.storage.sync.set({ blockYoutubeAds: false });
+    }
+  });
+
+  els.skipYoutubeAdsToggle.addEventListener("change", async () => {
+    const skipOn = els.skipYoutubeAdsToggle.checked;
+    if (skipOn) {
+      els.blockYoutubeAdsToggle.checked = false;
+      await chrome.storage.sync.set({ skipYoutubeAds: true, blockYoutubeAds: false });
+    } else {
+      await chrome.storage.sync.set({ skipYoutubeAds: false });
+    }
+  });
+
   const simpleToggles = [
     [els.skipSponsorsToggle, "skipSponsors"],
-    [els.blockYoutubeAdsToggle, "blockYoutubeAds"],
-    [els.skipYoutubeAdsToggle, "skipYoutubeAds"],
     [els.hideAdBannersToggle, "hideAdBanners"],
     [els.showProgressMarkersToggle, "showProgressMarkers"],
     [els.showToastToggle, "showToast"]
