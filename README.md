@@ -17,6 +17,9 @@
       <img src="https://img.shields.io/github/license/marsel-hash/yt-skip-pro?style=flat-square&color=22c55e" alt="MIT License" />
     </a>
     <img src="https://img.shields.io/badge/Chrome%20%7C%20Firefox-Manifest%20V3-7c3aed?style=flat-square" alt="Manifest V3" />
+    <a href="https://saweria.co/glizzyv2">
+      <img src="https://img.shields.io/badge/Donate-Saweria-f59e0b?style=flat-square" alt="Donate on Saweria" />
+    </a>
   </p>
 
   <img src="docs/screenshots/hero-preview.png" alt="YT Skip Pro Preview" width="100%" />
@@ -89,6 +92,12 @@ Contributions, bug reports, and ideas are welcome! Please check [CONTRIBUTING.md
 
 Licensed under the [MIT License](LICENSE).
 
+## Support
+
+If you enjoy **YT Skip Pro** and would like to support its development:
+- Give this repository a ⭐ on GitHub
+- Support via Saweria: [https://saweria.co/glizzyv2](https://saweria.co/glizzyv2)
+
 ---
 
-> If you find this project helpful, please consider giving it a ⭐!
+> If you find this project helpful, please consider giving it a ⭐ or [supporting on Saweria](https://saweria.co/glizzyv2)!
