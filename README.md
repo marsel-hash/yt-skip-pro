@@ -4,25 +4,20 @@
   <p><strong>Block YouTube ads before they play and automatically skip in-video sponsors, self-promotions, intros/outros, and reminders 100% free &amp; open-source.</strong></p>
 
   <p>
-    <a href="https://github.com/marsel-hash/yt-skip-pro/releases">
-      <img src="https://img.shields.io/github/v/release/marsel-hash/yt-skip-pro?style=flat-square&color=e11d48" alt="Latest Release" />
-    </a>
-    <a href="https://github.com/marsel-hash/yt-skip-pro/stargazers">
-      <img src="https://img.shields.io/github/stars/marsel-hash/yt-skip-pro?style=flat-square&color=facc15" alt="GitHub Stars" />
-    </a>
-    <a href="https://github.com/marsel-hash/yt-skip-pro/commits/main">
-      <img src="https://img.shields.io/github/last-commit/marsel-hash/yt-skip-pro?style=flat-square&color=38bdf8" alt="Last Commit" />
-    </a>
-    <a href="LICENSE">
-      <img src="https://img.shields.io/github/license/marsel-hash/yt-skip-pro?style=flat-square&color=22c55e" alt="MIT License" />
-    </a>
+    <a href="https://github.com/marsel-hash/yt-skip-pro/releases"><img src="https://img.shields.io/github/v/release/marsel-hash/yt-skip-pro?style=flat-square&color=e11d48" alt="Latest Release" /></a>
+    <a href="https://github.com/marsel-hash/yt-skip-pro/stargazers"><img src="https://img.shields.io/github/stars/marsel-hash/yt-skip-pro?style=flat-square&color=facc15" alt="GitHub Stars" /></a>
+    <a href="https://github.com/marsel-hash/yt-skip-pro/commits/main"><img src="https://img.shields.io/github/last-commit/marsel-hash/yt-skip-pro?style=flat-square&color=38bdf8" alt="Last Commit" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/marsel-hash/yt-skip-pro?style=flat-square&color=22c55e" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Chrome%20%7C%20Firefox-Manifest%20V3-7c3aed?style=flat-square" alt="Manifest V3" />
-    <a href="https://saweria.co/glizzyv2">
-      <img src="https://img.shields.io/badge/Donate-Saweria-f59e0b?style=flat-square" alt="Donate on Saweria" />
-    </a>
   </p>
 
   <img src="docs/screenshots/hero-preview.png" alt="YT Skip Pro Preview" width="100%" />
+
+  <br /><br />
+
+  <p>
+    <a href="https://saweria.co/glizzyv2"><img src="https://img.shields.io/badge/☕_Support_This_Project-Donate_on_Saweria-f59e0b?style=for-the-badge" alt="Donate on Saweria" /></a>
+  </p>
 </div>
 
 ---
@@ -94,10 +89,7 @@ Licensed under the [MIT License](LICENSE).
 
 ## Support
 
-If you enjoy **YT Skip Pro** and would like to support its development:
-- Give this repository a ⭐ on GitHub
-- Support via Saweria: [https://saweria.co/glizzyv2](https://saweria.co/glizzyv2)
-
----
-
-> If you find this project helpful, please consider giving it a ⭐ or [supporting on Saweria](https://saweria.co/glizzyv2)!
+> [!TIP]
+> If **YT Skip Pro** saves you time on YouTube, consider giving this repository a ⭐ or buying me a coffee on Saweria!
+>
+> <a href="https://saweria.co/glizzyv2"><img src="https://img.shields.io/badge/☕_Support_on_Saweria-Donate_Now-f59e0b?style=for-the-badge" alt="Donate on Saweria" /></a>
