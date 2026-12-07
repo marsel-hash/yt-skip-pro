@@ -47,7 +47,7 @@ Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar ban
 
 ---
 
-## Installation (No Coding Required)
+## Installation
 
 1. Download the latest `yt-skip-pro-v*.zip` from [**GitHub Releases**](https://github.com/marsel-hash/yt-skip-pro/releases).
 2. Extract the downloaded `.zip` archive to a folder on your computer.
