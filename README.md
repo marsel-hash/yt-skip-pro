@@ -17,6 +17,8 @@
 
   <p>
     <a href="https://saweria.co/glizzyv2"><img src="https://img.shields.io/badge/☕_Support_This_Project-Donate_on_Saweria-f59e0b?style=for-the-badge" alt="Donate on Saweria" /></a>
+    &nbsp;
+    <a href="https://www.paypal.com/donate/?business=musanursyuhada44%40gmail.com&item_name=Support+YT+Skip+Pro&currency_code=USD"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal" /></a>
   </p>
 </div>
 
@@ -90,6 +92,8 @@ Licensed under the [MIT License](LICENSE).
 ## Support
 
 > [!TIP]
-> If **YT Skip Pro** saves you time on YouTube, consider giving this repository a ⭐ or buying me a coffee on Saweria!
+> If **YT Skip Pro** saves you time on YouTube, consider giving this repository a ⭐ or supporting its development via Saweria or PayPal (`musanursyuhada44@gmail.com`)!
 >
 > <a href="https://saweria.co/glizzyv2"><img src="https://img.shields.io/badge/☕_Support_on_Saweria-Donate_Now-f59e0b?style=for-the-badge" alt="Donate on Saweria" /></a>
+> &nbsp;
+> <a href="https://www.paypal.com/donate/?business=musanursyuhada44%40gmail.com&item_name=Support+YT+Skip+Pro&currency_code=USD"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal" /></a>
