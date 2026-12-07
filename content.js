@@ -3,6 +3,7 @@
     enabled: true,
     skipSponsors: true,
     skipYoutubeAds: true,
+    blockYoutubeAds: true,
     hideAdBanners: true,
     showToast: true,
     showProgressMarkers: true,
@@ -84,11 +85,20 @@
   function applyBannerHidingClass() {
     const root = document.documentElement;
     if (!root) return;
-    const blockPlayerAds = Boolean(settings.enabled && settings.skipYoutubeAds);
+    const blockPlayerAds = Boolean(settings.enabled && settings.blockYoutubeAds);
     const hideBannerAds = Boolean(settings.enabled && settings.hideAdBanners);
 
     root.classList.toggle("ytps-hide-ads", hideBannerAds);
     root.classList.toggle("ytps-block-player-ads", blockPlayerAds);
+
+    try {
+      localStorage.setItem(
+        "ytps_prefs",
+        JSON.stringify({ blockPlayerAds, hideBannerAds })
+      );
+    } catch {
+      // Ignore storage quota or sandbox errors
+    }
 
     window.postMessage(
       {

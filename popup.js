@@ -2,6 +2,7 @@ const DEFAULT_SETTINGS = {
   enabled: true,
   skipSponsors: true,
   skipYoutubeAds: true,
+  blockYoutubeAds: true,
   hideAdBanners: true,
   showToast: true,
   showProgressMarkers: true,
@@ -33,6 +34,7 @@ const els = {
   segmentList: document.getElementById("segmentList"),
   refreshBtn: document.getElementById("refreshBtn"),
   skipSponsorsToggle: document.getElementById("skipSponsorsToggle"),
+  blockYoutubeAdsToggle: document.getElementById("blockYoutubeAdsToggle"),
   skipYoutubeAdsToggle: document.getElementById("skipYoutubeAdsToggle"),
   hideAdBannersToggle: document.getElementById("hideAdBannersToggle"),
   showProgressMarkersToggle: document.getElementById("showProgressMarkersToggle"),
@@ -87,6 +89,7 @@ async function loadSettings() {
 
   els.enabledToggle.checked = Boolean(settings.enabled);
   els.skipSponsorsToggle.checked = Boolean(settings.skipSponsors);
+  els.blockYoutubeAdsToggle.checked = Boolean(settings.blockYoutubeAds);
   els.skipYoutubeAdsToggle.checked = Boolean(settings.skipYoutubeAds);
   els.hideAdBannersToggle.checked = Boolean(settings.hideAdBanners);
   els.showProgressMarkersToggle.checked = Boolean(settings.showProgressMarkers);
@@ -171,6 +174,7 @@ function bindEvents() {
 
   const simpleToggles = [
     [els.skipSponsorsToggle, "skipSponsors"],
+    [els.blockYoutubeAdsToggle, "blockYoutubeAds"],
     [els.skipYoutubeAdsToggle, "skipYoutubeAds"],
     [els.hideAdBannersToggle, "hideAdBanners"],
     [els.showProgressMarkersToggle, "showProgressMarkers"],

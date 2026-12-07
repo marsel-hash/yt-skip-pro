@@ -4,6 +4,20 @@
   let blockPlayerAds = true;
   let hideBannerAds = true;
 
+  try {
+    const cachedPrefs = JSON.parse(localStorage.getItem("ytps_prefs") || "null");
+    if (cachedPrefs && typeof cachedPrefs === "object") {
+      if (typeof cachedPrefs.blockPlayerAds === "boolean") {
+        blockPlayerAds = cachedPrefs.blockPlayerAds;
+      }
+      if (typeof cachedPrefs.hideBannerAds === "boolean") {
+        hideBannerAds = cachedPrefs.hideBannerAds;
+      }
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+
   window.addEventListener("message", (event) => {
     if (event.source !== window || !event.data || event.data.source !== "ytps-config") {
       return;

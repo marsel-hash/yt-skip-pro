@@ -2,6 +2,7 @@ const DEFAULT_SETTINGS = {
   enabled: true,
   skipSponsors: true,
   skipYoutubeAds: true,
+  blockYoutubeAds: true,
   hideAdBanners: true,
   showToast: true,
   showProgressMarkers: true,
@@ -30,12 +31,11 @@ let statsQueue = Promise.resolve();
 
 async function syncAdblockRuleset() {
   try {
-    const { enabled, skipYoutubeAds, hideAdBanners } = await chrome.storage.sync.get({
+    const { enabled, blockYoutubeAds } = await chrome.storage.sync.get({
       enabled: true,
-      skipYoutubeAds: true,
-      hideAdBanners: true
+      blockYoutubeAds: true
     });
-    const active = Boolean(enabled && (skipYoutubeAds || hideAdBanners));
+    const active = Boolean(enabled && blockYoutubeAds);
     await chrome.declarativeNetRequest.updateEnabledRulesets({
       enableRulesetIds: active ? ["adblock_rules"] : [],
       disableRulesetIds: active ? [] : ["adblock_rules"]
@@ -69,7 +69,7 @@ chrome.runtime.onStartup.addListener(() => {
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === "sync" && (changes.enabled || changes.skipYoutubeAds || changes.hideAdBanners)) {
+  if (areaName === "sync" && (changes.enabled || changes.blockYoutubeAds)) {
     syncAdblockRuleset();
   }
 });
