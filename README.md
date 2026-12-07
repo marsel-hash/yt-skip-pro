@@ -16,7 +16,7 @@
     <a href="LICENSE">
       <img src="https://img.shields.io/github/license/marsel-hash/yt-skip-pro?style=flat-square&color=22c55e" alt="MIT License" />
     </a>
-    <img src="https://img.shields.io/badge/Chrome%20%7C%20Firefox%20%7C%20Android-Manifest%20V3-7c3aed?style=flat-square" alt="Manifest V3" />
+    <img src="https://img.shields.io/badge/Chrome%20%7C%20Firefox-Manifest%20V3-7c3aed?style=flat-square" alt="Manifest V3" />
   </p>
 
   <img src="docs/screenshots/hero-preview.png" alt="YT Skip Pro Preview" width="100%" />
@@ -26,7 +26,7 @@
 
 ## Why YT Skip Pro?
 
-Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar banners, and a 60-second sponsor read. **YT Skip Pro** combines **network-level + payload-level ad blocking** (plus an optional **Skip-Only** mode) with **privacy-preserving SponsorBlock skipping** across **Chrome**, **Firefox Desktop**, and **Firefox for Android**.
+Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar banners, and a 60-second sponsor read. **YT Skip Pro** combines **network-level + payload-level ad blocking** (plus an optional **Skip-Only** mode) with **privacy-preserving SponsorBlock skipping** for **Chrome** and **Firefox Desktop**.
 
 ## Key Features
 
@@ -44,6 +44,8 @@ Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar ban
   - Renders color-coded segment bars seamlessly inside YouTube's progress bar track (`.ytp-progress-list`) and shows a compact toast with a one-click **Undo** button.
 - **Live Time-Saved Statistics**
   - Tracks total sponsor segments skipped, ads blocked/skipped, and estimated time saved.
+- **Built-In Update Checker**
+  - Periodically checks GitHub Releases and notifies you via toolbar badge, popup banner, and a one-time YouTube toast whenever a newer version is released.
 
 ---
 
@@ -61,11 +63,6 @@ Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar ban
 3. Click **Load Temporary Add-on...** and select `manifest.json` from the extracted folder.
 4. *(Optional)* To install permanently without signing, use **Firefox Developer Edition** or **Nightly** with `xpinstall.signatures.required` set to `false` in `about:config` and open the `.xpi` package.
 
-### Firefox for Android
-- **Firefox Nightly / Fennec / Iceraven**: Enable **Settings → About Firefox → Tap logo 5 times** for Debug mode, or use **Custom Add-on Collection** / **Install add-on from file** (`.xpi` on forks like Iceraven/Fennec or Nightly with `xpinstall.signatures.required = false`).
-- **Or via USB Debugging**: Connect Android to PC and load `yt-skip-pro-v*-firefox.zip` via `about:debugging` → **Your Android device**.
-- Supports both `www.youtube.com` and `m.youtube.com` with a touch-responsive popup UI.
-
 ---
 
 ## Architecture Overview
@@ -73,7 +70,7 @@ Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar ban
 | File | Role |
 |---|---|
 | `manifest.json` | Chrome Manifest V3 configuration (`storage`, `declarativeNetRequest`) |
-| `manifest.firefox.json` | Firefox Desktop & Firefox Android (`gecko_android`) MV3 manifest |
+| `manifest.firefox.json` | Firefox Desktop (`gecko >= 128.0`) MV3 manifest |
 | `scripts/build.ps1` | Packages clean Chrome `.zip` and Firefox `.zip` / `.xpi` builds |
 | `rules.json` | Native MV3 network blocking rules for YouTube & Google ad endpoints |
 | `inject.js` | `MAIN`-world script sanitizing `ytInitialPlayerResponse`, `ytInitialData`, `fetch`, and `JSON.parse` |

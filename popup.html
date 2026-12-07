@@ -22,6 +22,14 @@
       </label>
     </header>
 
+    <section id="updateBanner" class="update-banner hidden">
+      <div class="update-text">
+        <strong id="updateTitle">Update available</strong>
+        <span id="updateSub">New release ready on GitHub.</span>
+      </div>
+      <a id="updateLink" class="update-btn" href="https://github.com/marsel-hash/yt-skip-pro/releases" target="_blank" rel="noopener noreferrer">Update</a>
+    </section>
+
     <section class="stats-grid">
       <div class="stat-card">
         <span id="statSegments" class="stat-value">0</span>
@@ -127,8 +135,11 @@
     </section>
 
     <footer class="footer">
-      <span class="footer-note">Powered by SponsorBlock API</span>
-      <button id="resetStatsBtn" class="btn-ghost danger" type="button">Reset Stats</button>
+      <span id="versionLabel" class="footer-note">v1.4.0 · SponsorBlock</span>
+      <div class="footer-actions">
+        <button id="checkUpdateBtn" class="btn-ghost" type="button">Check Updates</button>
+        <button id="resetStatsBtn" class="btn-ghost danger" type="button">Reset Stats</button>
+      </div>
     </footer>
   </div>
 

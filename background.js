@@ -25,9 +25,110 @@ const DEFAULT_STATS = {
 };
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
+const REPO_RELEASES_API = "https://api.github.com/repos/marsel-hash/yt-skip-pro/releases/latest";
+const REPO_RELEASES_PAGE = "https://github.com/marsel-hash/yt-skip-pro/releases";
 const segmentCache = new Map();
 const inflightRequests = new Map();
 let statsQueue = Promise.resolve();
+let inflightUpdateCheck = null;
+
+function compareSemver(a, b) {
+  const pa = String(a || "").replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || "").replace(/^v/i, "").split(".").map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length, 3);
+  for (let i = 0; i < len; i++) {
+    const da = pa[i] || 0;
+    const db = pb[i] || 0;
+    if (da > db) return 1;
+    if (da < db) return -1;
+  }
+  return 0;
+}
+
+async function applyGlobalUpdateBadge(hasUpdate) {
+  try {
+    if (hasUpdate) {
+      await chrome.action.setBadgeText({ text: "NEW" });
+      await chrome.action.setBadgeBackgroundColor({ color: "#f59e0b" });
+    } else {
+      await chrome.action.setBadgeText({ text: "" });
+    }
+  } catch {
+    // Ignore badge errors
+  }
+}
+
+async function checkForUpdates(force = false) {
+  const currentVersion = chrome.runtime.getManifest().version;
+  const stored = await chrome.storage.local.get({ updateInfo: null });
+  const cached = stored.updateInfo;
+
+  if (
+    !force &&
+    cached &&
+    cached.currentVersion === currentVersion &&
+    typeof cached.checkedAt === "number" &&
+    Date.now() - cached.checkedAt < UPDATE_CHECK_INTERVAL_MS
+  ) {
+    await applyGlobalUpdateBadge(Boolean(cached.hasUpdate));
+    return cached;
+  }
+
+  if (inflightUpdateCheck) {
+    return inflightUpdateCheck;
+  }
+
+  inflightUpdateCheck = (async () => {
+    try {
+      const response = await fetch(REPO_RELEASES_API, {
+        method: "GET",
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!response.ok) {
+        return cached || {
+          checkedAt: Date.now(),
+          currentVersion,
+          latestVersion: currentVersion,
+          hasUpdate: false,
+          releaseUrl: REPO_RELEASES_PAGE,
+          assets: []
+        };
+      }
+      const data = await response.json();
+      const latestVersion = String(data.tag_name || currentVersion).replace(/^v/i, "");
+      const hasUpdate = compareSemver(latestVersion, currentVersion) > 0;
+      const assets = Array.isArray(data.assets)
+        ? data.assets.map((a) => ({ name: a.name, url: a.browser_download_url }))
+        : [];
+
+      const updateInfo = {
+        checkedAt: Date.now(),
+        currentVersion,
+        latestVersion,
+        hasUpdate,
+        releaseUrl: data.html_url || REPO_RELEASES_PAGE,
+        assets
+      };
+      await chrome.storage.local.set({ updateInfo });
+      await applyGlobalUpdateBadge(hasUpdate);
+      return updateInfo;
+    } catch {
+      return cached || {
+        checkedAt: Date.now(),
+        currentVersion,
+        latestVersion: currentVersion,
+        hasUpdate: false,
+        releaseUrl: REPO_RELEASES_PAGE,
+        assets: []
+      };
+    } finally {
+      inflightUpdateCheck = null;
+    }
+  })();
+
+  return inflightUpdateCheck;
+}
 
 async function syncAdblockRuleset() {
   try {
@@ -62,10 +163,12 @@ chrome.runtime.onInstalled.addListener(async () => {
     await chrome.storage.local.set(DEFAULT_STATS);
   }
   await syncAdblockRuleset();
+  checkForUpdates(true);
 });
 
 chrome.runtime.onStartup.addListener(() => {
   syncAdblockRuleset();
+  checkForUpdates(false);
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
@@ -203,15 +306,30 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "SET_TAB_BADGE") {
     const tabId = sender?.tab?.id;
     if (typeof tabId === "number") {
-      const text = message.text ? String(message.text) : "";
-      const color = message.color || "#e11d48";
-      chrome.action.setBadgeText({ tabId, text }).catch(() => {});
-      if (text) {
-        chrome.action.setBadgeBackgroundColor({ tabId, color }).catch(() => {});
-      }
+      (async () => {
+        const stored = await chrome.storage.local.get({ updateInfo: null });
+        const hasUpdate = Boolean(stored.updateInfo?.hasUpdate);
+        let text = message.text ? String(message.text) : "";
+        let color = message.color || "#e11d48";
+        if (!text && hasUpdate) {
+          text = "NEW";
+          color = "#f59e0b";
+        }
+        chrome.action.setBadgeText({ tabId, text }).catch(() => {});
+        if (text) {
+          chrome.action.setBadgeBackgroundColor({ tabId, color }).catch(() => {});
+        }
+      })();
     }
     sendResponse({ ok: true });
     return false;
+  }
+
+  if (message.type === "GET_UPDATE_STATUS" || message.type === "CHECK_UPDATE") {
+    checkForUpdates(message.type === "CHECK_UPDATE")
+      .then((updateInfo) => sendResponse({ ok: true, updateInfo }))
+      .catch((err) => sendResponse({ ok: false, error: String(err) }));
+    return true;
   }
 
   if (message.type === "RESET_STATS") {

@@ -40,6 +40,12 @@ const els = {
   showProgressMarkersToggle: document.getElementById("showProgressMarkersToggle"),
   showToastToggle: document.getElementById("showToastToggle"),
   resetStatsBtn: document.getElementById("resetStatsBtn"),
+  checkUpdateBtn: document.getElementById("checkUpdateBtn"),
+  updateBanner: document.getElementById("updateBanner"),
+  updateTitle: document.getElementById("updateTitle"),
+  updateSub: document.getElementById("updateSub"),
+  updateLink: document.getElementById("updateLink"),
+  versionLabel: document.getElementById("versionLabel"),
   catCheckboxes: document.querySelectorAll("input[data-cat]")
 };
 
@@ -165,6 +171,44 @@ async function refreshPageStatus() {
   }
 }
 
+function pickPlatformDownloadUrl(updateInfo) {
+  if (!updateInfo) return "https://github.com/marsel-hash/yt-skip-pro/releases";
+  const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
+  const assets = Array.isArray(updateInfo.assets) ? updateInfo.assets : [];
+  const preferred = assets.find((a) =>
+    isFirefox ? a.name.endsWith("-firefox.zip") : a.name.endsWith("-chrome.zip")
+  );
+  return (preferred && preferred.url) || updateInfo.releaseUrl || "https://github.com/marsel-hash/yt-skip-pro/releases";
+}
+
+function renderUpdateBanner(updateInfo) {
+  const version = chrome.runtime.getManifest().version;
+  els.versionLabel.textContent = `v${version} · SponsorBlock`;
+  if (updateInfo && updateInfo.hasUpdate) {
+    els.updateBanner.classList.remove("hidden");
+    els.updateTitle.textContent = `Update v${updateInfo.latestVersion} available!`;
+    els.updateSub.textContent = `You are on v${updateInfo.currentVersion}. Download the latest build.`;
+    els.updateLink.href = pickPlatformDownloadUrl(updateInfo);
+  } else {
+    els.updateBanner.classList.add("hidden");
+  }
+}
+
+async function checkUpdates(force = false) {
+  try {
+    const res = await chrome.runtime.sendMessage({
+      type: force ? "CHECK_UPDATE" : "GET_UPDATE_STATUS"
+    });
+    if (res && res.ok) {
+      renderUpdateBanner(res.updateInfo);
+      return res.updateInfo;
+    }
+  } catch {
+    // Ignore
+  }
+  return null;
+}
+
 function bindEvents() {
   els.enabledToggle.addEventListener("change", async () => {
     const enabled = els.enabledToggle.checked;
@@ -212,6 +256,19 @@ function bindEvents() {
     }
   });
 
+  els.checkUpdateBtn.addEventListener("click", async () => {
+    els.checkUpdateBtn.textContent = "Checking...";
+    const info = await checkUpdates(true);
+    if (info && info.hasUpdate) {
+      els.checkUpdateBtn.textContent = `v${info.latestVersion} Found`;
+    } else {
+      els.checkUpdateBtn.textContent = "Up to date";
+      setTimeout(() => {
+        els.checkUpdateBtn.textContent = "Check Updates";
+      }, 2000);
+    }
+  });
+
   els.resetStatsBtn.addEventListener("click", async () => {
     const res = await chrome.runtime.sendMessage({ type: "RESET_STATS" });
     if (res && res.ok) {
@@ -230,5 +287,5 @@ function bindEvents() {
   await loadSettings();
   await loadStats();
   bindEvents();
-  await refreshPageStatus();
+  await Promise.all([refreshPageStatus(), checkUpdates(false)]);
 })();

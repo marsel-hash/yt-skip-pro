@@ -594,6 +594,61 @@
     }
   }
 
+  async function checkUpdateNotice() {
+    try {
+      const res = await chrome.runtime.sendMessage({ type: "GET_UPDATE_STATUS" });
+      const info = res && res.ok ? res.updateInfo : null;
+      if (!info || !info.hasUpdate || !info.latestVersion) return;
+
+      const { dismissedUpdateVersion } = await chrome.storage.local.get({
+        dismissedUpdateVersion: ""
+      });
+      if (dismissedUpdateVersion === info.latestVersion) return;
+      if (document.getElementById("ytps-update-toast")) return;
+
+      const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
+      const assets = Array.isArray(info.assets) ? info.assets : [];
+      const preferred = assets.find((a) =>
+        isFirefox ? a.name.endsWith("-firefox.zip") : a.name.endsWith("-chrome.zip")
+      );
+      const url = (preferred && preferred.url) || info.releaseUrl || "https://github.com/marsel-hash/yt-skip-pro/releases";
+
+      const box = document.createElement("div");
+      box.id = "ytps-update-toast";
+      box.className = "ytps-update-toast";
+
+      const msg = document.createElement("span");
+      msg.textContent = `YT Skip Pro v${info.latestVersion} available`;
+
+      const link = document.createElement("a");
+      link.className = "ytps-update-link";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Download";
+      link.addEventListener("click", () => {
+        chrome.storage.local.set({ dismissedUpdateVersion: info.latestVersion }).catch(() => {});
+        box.remove();
+      });
+
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.className = "ytps-update-dismiss";
+      dismiss.textContent = "Dismiss";
+      dismiss.addEventListener("click", () => {
+        chrome.storage.local.set({ dismissedUpdateVersion: info.latestVersion }).catch(() => {});
+        box.remove();
+      });
+
+      box.appendChild(msg);
+      box.appendChild(link);
+      box.appendChild(dismiss);
+      (document.body || document.documentElement).appendChild(box);
+    } catch {
+      // Ignore update notice errors
+    }
+  }
+
   async function init() {
     try {
       const stored = await chrome.storage.sync.get(DEFAULT_SETTINGS);
@@ -613,9 +668,13 @@
     setupObservers();
 
     if (document.readyState === "loading") {
-      window.addEventListener("DOMContentLoaded", () => handleVideoChange(false), { once: true });
+      window.addEventListener("DOMContentLoaded", () => {
+        handleVideoChange(false);
+        checkUpdateNotice();
+      }, { once: true });
     } else {
       handleVideoChange(false);
+      checkUpdateNotice();
     }
   }
 
