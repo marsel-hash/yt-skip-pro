@@ -115,8 +115,29 @@ html.ytps-hide-ads #masthead-ad,
 html.ytps-hide-ads #player-ads,
 html.ytps-hide-ads .ytp-ad-overlay-container,
 html.ytps-hide-ads .ytp-ad-image-overlay,
-html.ytps-hide-ads yt-mealbar-promo-renderer {
+html.ytps-hide-ads yt-mealbar-promo-renderer,
+html.ytps-hide-ads ytm-ad-slot-renderer,
+html.ytps-hide-ads ytm-promoted-sparkles-web-renderer,
+html.ytps-hide-ads ytm-promoted-sparkles-text-search-renderer,
+html.ytps-hide-ads ytm-companion-ad-renderer,
+html.ytps-hide-ads ytm-companion-slot-renderer,
+html.ytps-hide-ads ytm-statement-banner-renderer,
+html.ytps-hide-ads ytm-banner-promo-renderer,
+html.ytps-hide-ads ytm-mealbar-promo-renderer,
+html.ytps-hide-ads ytm-rich-item-renderer:has(ad-slot-renderer, ytm-ad-slot-renderer),
+html.ytps-hide-ads ytm-item-section-renderer:has(ad-slot-renderer, ytm-ad-slot-renderer),
+html.ytps-hide-ads ytm-reel-video-renderer:has(ad-slot-renderer, ytm-ad-slot-renderer) {
   display: none !important;
+}
+
+@media (max-width: 600px) {
+  .ytps-toast {
+    right: 10px;
+    bottom: 42px;
+    padding: 6px 11px;
+    font-size: 12px;
+    gap: 8px;
+  }
 }
 
 /* Suppress visual flash if an in-player ad fallback triggers */

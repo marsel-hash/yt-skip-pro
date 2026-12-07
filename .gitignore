@@ -8,6 +8,8 @@ _metadata/
 
 # Packages & build artifacts
 *.zip
+*.xpi
 *.crx
 *.pem
 *.mp4
+dist/

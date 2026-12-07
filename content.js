@@ -35,6 +35,8 @@
     ".ytp-ad-skip-button",
     ".ytp-ad-skip-button-modern",
     ".ytp-ad-skip-button-slot button",
+    ".ytp-ad-skip-button-container button",
+    "ytm-ad-skip-button button",
     "button[id^='skip-button']"
   ].join(",");
 
@@ -201,7 +203,10 @@
   function getProgressTrack() {
     return (
       document.querySelector(".ytp-progress-list") ||
-      document.querySelector(".ytp-progress-bar")
+      document.querySelector(".ytp-progress-bar") ||
+      document.querySelector(".ytProgressBarLineProgressBarLine") ||
+      document.querySelector(".progress-bar-line") ||
+      document.querySelector(".progress-bar-background")
     );
   }
 
@@ -368,7 +373,7 @@
     // Dismiss YT Premium promo mealbars if hideAdBanners is enabled
     if (settings.hideAdBanners) {
       const mealbarDismiss = document.querySelector(
-        "yt-mealbar-promo-renderer #dismiss-button button, yt-mealbar-promo-renderer yt-button-renderer#dismiss-button"
+        "yt-mealbar-promo-renderer #dismiss-button button, yt-mealbar-promo-renderer yt-button-renderer#dismiss-button, ytm-mealbar-promo-renderer #dismiss-button button"
       );
       if (mealbarDismiss) {
         mealbarDismiss.click();
