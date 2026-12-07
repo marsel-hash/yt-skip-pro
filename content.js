@@ -84,11 +84,20 @@
   function applyBannerHidingClass() {
     const root = document.documentElement;
     if (!root) return;
-    if (settings.enabled && settings.hideAdBanners) {
-      root.classList.add("ytps-hide-ads");
-    } else {
-      root.classList.remove("ytps-hide-ads");
-    }
+    const blockPlayerAds = Boolean(settings.enabled && settings.skipYoutubeAds);
+    const hideBannerAds = Boolean(settings.enabled && settings.hideAdBanners);
+
+    root.classList.toggle("ytps-hide-ads", hideBannerAds);
+    root.classList.toggle("ytps-block-player-ads", blockPlayerAds);
+
+    window.postMessage(
+      {
+        source: "ytps-config",
+        blockPlayerAds,
+        hideBannerAds
+      },
+      "*"
+    );
   }
 
   function updateBadge(text, color = "#e11d48") {
@@ -533,7 +542,7 @@
       }
     }, 250);
 
-    // Watch DOM for ad nodes appearing immediately
+    // Watch DOM and player class attribute for immediate ad suppression
     const observer = new MutationObserver(() => {
       if (settings.enabled && settings.skipYoutubeAds) {
         const player = getPlayerContainer();
@@ -541,12 +550,25 @@
           handleYouTubeAds();
         }
       }
+      if (settings.enabled && settings.hideAdBanners) {
+        const adPanels = document.querySelectorAll(
+          'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"], ytd-ads-engagement-panel-content-renderer'
+        );
+        for (const el of adPanels) {
+          el.style.setProperty("display", "none", "important");
+        }
+      }
     });
 
     const attachObserver = () => {
       const target = document.body || document.documentElement;
       if (target) {
-        observer.observe(target, { childList: true, subtree: true });
+        observer.observe(target, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["class"]
+        });
       }
     };
 

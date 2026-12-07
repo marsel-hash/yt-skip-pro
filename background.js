@@ -28,6 +28,23 @@ const segmentCache = new Map();
 const inflightRequests = new Map();
 let statsQueue = Promise.resolve();
 
+async function syncAdblockRuleset() {
+  try {
+    const { enabled, skipYoutubeAds, hideAdBanners } = await chrome.storage.sync.get({
+      enabled: true,
+      skipYoutubeAds: true,
+      hideAdBanners: true
+    });
+    const active = Boolean(enabled && (skipYoutubeAds || hideAdBanners));
+    await chrome.declarativeNetRequest.updateEnabledRulesets({
+      enableRulesetIds: active ? ["adblock_rules"] : [],
+      disableRulesetIds: active ? [] : ["adblock_rules"]
+    });
+  } catch {
+    // Ignore if declarativeNetRequest API is unavailable
+  }
+}
+
 chrome.runtime.onInstalled.addListener(async () => {
   const existingSync = await chrome.storage.sync.get(null);
   const mergedSettings = {
@@ -43,6 +60,17 @@ chrome.runtime.onInstalled.addListener(async () => {
   const existingLocal = await chrome.storage.local.get(null);
   if (typeof existingLocal.segmentsSkipped !== "number") {
     await chrome.storage.local.set(DEFAULT_STATS);
+  }
+  await syncAdblockRuleset();
+});
+
+chrome.runtime.onStartup.addListener(() => {
+  syncAdblockRuleset();
+});
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "sync" && (changes.enabled || changes.skipYoutubeAds || changes.hideAdBanners)) {
+    syncAdblockRuleset();
   }
 });
 

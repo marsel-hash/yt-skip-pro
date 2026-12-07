@@ -82,7 +82,8 @@
   color: #ffffff;
 }
 
-/* Hide YouTube banner, feed, companion, and overlay ads */
+/* Hide YouTube banner, feed, sidebar, companion, and overlay ads */
+html.ytps-hide-ads ad-slot-renderer,
 html.ytps-hide-ads ytd-ad-slot-renderer,
 html.ytps-hide-ads ytd-in-feed-ad-layout-renderer,
 html.ytps-hide-ads ytd-banner-promo-renderer,
@@ -91,13 +92,37 @@ html.ytps-hide-ads ytd-promoted-sparkles-web-renderer,
 html.ytps-hide-ads ytd-promoted-sparkles-text-search-renderer,
 html.ytps-hide-ads ytd-display-ad-renderer,
 html.ytps-hide-ads ytd-companion-slot-renderer,
+html.ytps-hide-ads ytd-image-companion-renderer,
+html.ytps-hide-ads ytd-shopping-companion-renderer,
 html.ytps-hide-ads ytd-action-companion-ad-renderer,
+html.ytps-hide-ads ytd-compact-promoted-video-renderer,
+html.ytps-hide-ads ytd-promoted-video-renderer,
+html.ytps-hide-ads ytd-video-masthead-ad-v3-renderer,
+html.ytps-hide-ads ytd-brand-video-shelf-renderer,
+html.ytps-hide-ads ytd-brand-video-singleton-renderer,
+html.ytps-hide-ads ytd-primetime-promo-renderer,
+html.ytps-hide-ads ytd-ads-engagement-panel-content-renderer,
+html.ytps-hide-ads ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+html.ytps-hide-ads ytd-engagement-panel-section-list-renderer:has(ytd-ads-engagement-panel-content-renderer, ytd-ad-slot-renderer, ad-slot-renderer),
+html.ytps-hide-ads ytd-rich-item-renderer:has(ytd-ad-slot-renderer, ad-slot-renderer),
+html.ytps-hide-ads ytd-item-section-renderer:has(> #contents > ytd-ad-slot-renderer, > #contents > ad-slot-renderer),
+html.ytps-hide-ads ytd-reel-video-renderer:has(ytd-ad-slot-renderer, ad-slot-renderer),
 html.ytps-hide-ads ytd-player-legacy-desktop-watch-ads-renderer,
 html.ytps-hide-ads ytd-merch-shelf-renderer,
+html.ytps-hide-ads #companion,
+html.ytps-hide-ads #below-player-ads,
 html.ytps-hide-ads #masthead-ad,
 html.ytps-hide-ads #player-ads,
 html.ytps-hide-ads .ytp-ad-overlay-container,
 html.ytps-hide-ads .ytp-ad-image-overlay,
 html.ytps-hide-ads yt-mealbar-promo-renderer {
   display: none !important;
+}
+
+/* Suppress visual flash if an in-player ad fallback triggers */
+html.ytps-block-player-ads .html5-video-player.ad-showing .ytp-ad-player-overlay-layout,
+html.ytps-block-player-ads .html5-video-player.ad-showing .ytp-ad-module,
+html.ytps-block-player-ads .html5-video-player.ad-showing .ytp-ad-overlay-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
