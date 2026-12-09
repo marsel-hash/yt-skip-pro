@@ -195,3 +195,9 @@ html.ytps-block-player-ads .html5-video-player.ad-showing .ytp-ad-overlay-contai
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* Hide anti-adblock enforcement dialog if triggered */
+html.ytps-block-player-ads tp-yt-paper-dialog:has(ytd-enforcement-message-view-model),
+html.ytps-block-player-ads ytd-enforcement-message-view-model {
+  display: none !important;
+}

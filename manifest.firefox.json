@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "YT Auto Skip Sponsor & Ads",
   "short_name": "YT Skip Pro",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Block YouTube ads before they play and automatically skip in-video sponsors, self-promotions, intros/outros, and interaction reminders.",
   "permissions": [
     "storage",

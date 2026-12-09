@@ -346,6 +346,33 @@
     }
   }
 
+  function dismissEnforcementDialog() {
+    if (!settings.enabled || (!settings.blockYoutubeAds && !settings.skipYoutubeAds)) return;
+    const enforcement = document.querySelector("ytd-enforcement-message-view-model");
+    if (!enforcement) return;
+
+    const closeBtn = enforcement.querySelector(
+      '#dismiss-button button, button[aria-label="Close"], yt-icon-button#close-button button'
+    );
+    if (closeBtn) {
+      closeBtn.click();
+    } else {
+      const dialog = enforcement.closest("tp-yt-paper-dialog");
+      if (dialog) {
+        dialog.style.setProperty("display", "none", "important");
+      }
+      const backdrop = document.querySelector("tp-yt-iron-overlay-backdrop");
+      if (backdrop) {
+        backdrop.style.setProperty("display", "none", "important");
+      }
+    }
+
+    const video = getVideoElement();
+    if (video && video.paused && !video.ended) {
+      video.play().catch(() => {});
+    }
+  }
+
   function handleYouTubeAds() {
     if (!settings.enabled || (!settings.skipYoutubeAds && !settings.blockYoutubeAds)) {
       if (inAdSession) {
@@ -541,6 +568,7 @@
         handleVideoChange(false);
       }
       bindVideoListeners();
+      dismissEnforcementDialog();
       handleYouTubeAds();
       checkAndSkipSegments();
 
@@ -560,6 +588,7 @@
     // Watch DOM and player class attribute for immediate ad suppression
     const observer = new MutationObserver(() => {
       if (settings.enabled && (settings.skipYoutubeAds || settings.blockYoutubeAds)) {
+        dismissEnforcementDialog();
         const player = getPlayerContainer();
         if (isAdPlaying(player)) {
           handleYouTubeAds();

@@ -30,7 +30,11 @@
     }
   });
 
-  const PLAYER_AD_KEYS = ["adPlacements", "playerAds", "adSlots", "adBreakHeartbeatParams"];
+  const PLAYER_AD_ARRAY_KEYS = ["adPlacements", "playerAds", "adSlots"];
+  const ENFORCEMENT_KEYS = [
+    "bkaEnforcementMessageViewModel",
+    "enforcementMessageViewModel"
+  ];
 
   const BANNER_AD_RENDERERS = new Set([
     "adSlotRenderer",
@@ -90,10 +94,19 @@
     }
 
     if (blockPlayerAds) {
-      for (const k of PLAYER_AD_KEYS) {
-        if (k in root) {
-          delete root[k];
+      for (const k of PLAYER_AD_ARRAY_KEYS) {
+        if (k in root && Array.isArray(root[k])) {
+          root[k] = [];
         }
+      }
+      if ("adBreakHeartbeatParams" in root) {
+        delete root.adBreakHeartbeatParams;
+      }
+    }
+
+    for (const ek of ENFORCEMENT_KEYS) {
+      if (ek in root) {
+        delete root[ek];
       }
     }
 
@@ -121,6 +134,7 @@
       "adPlacements" in obj ||
       "playerAds" in obj ||
       "adSlots" in obj ||
+      "auxiliaryUi" in obj ||
       "engagementPanels" in obj ||
       "contents" in obj ||
       "playerResponse" in obj ||
@@ -173,6 +187,7 @@
         "adPlacements" in parsed ||
         "playerAds" in parsed ||
         "adSlots" in parsed ||
+        "auxiliaryUi" in parsed ||
         "engagementPanels" in parsed ||
         "playerResponse" in parsed
       ) {
