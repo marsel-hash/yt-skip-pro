@@ -24,14 +24,13 @@
 
 ## Why YT Skip Pro?
 
-Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar banners, and a 60-second sponsor read. **YT Skip Pro** combines **network-level + payload-level ad blocking** (plus an optional **Skip-Only** mode) with **privacy-preserving SponsorBlock skipping** for **Chrome** and **Firefox Desktop**.
+Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar banners, and a 60-second sponsor read. **YT Skip Pro** combines **anti-detection ad skipping** (Silent Fast-Skip or Gentle Skip-Only) with **privacy-preserving SponsorBlock skipping** for **Chrome** and **Firefox Desktop**.
 
 ## Key Features
 
-- **Pre-Load Ad Blocking or Skip-Only Mode**
-  - Blocks ad servers and ad tracking endpoints at the network level via `declarativeNetRequest` (`rules.json`).
-  - Strips `adPlacements`, `playerAds`, `adSlots`, and `engagement-panel-ads` directly from YouTube's player responses before the player renders them (`inject.js`).
-  - Prefer not to block ads? Toggle off **Block Ads Before Load** and keep **Auto-Skip YouTube Ads (Skip-Only)** enabled to skip ads automatically without triggering anti-adblock checks.
+- **Anti-Detection Ad Skipping (Zero Playback Crashes)**
+  - **Silent Fast-Skip Ads (Hide & 16x)**: Mutes ads, hides ad overlays, safely fast-forwards within buffered seekable bounds, and auto-clicks Skip without hooking `JSON.parse` / `fetch` or blocking ad ping probes — preventing YouTube's anti-adblock error (`282054944`).
+  - **Skip YouTube Ads Only (Gentle)**: Mutually exclusive creator-friendly mode that leaves ad streams untouched, mutes audio, and clicks Skip as soon as available.
 - **Clean Sidebar & Feed Experience**
   - Removes top-right sidebar sponsored panels (above Live Chat / Up Next), feed ads, search promos, companion cards, and YouTube Premium promo popups.
 - **Auto-Skip In-Video Sponsors & Promos**
@@ -67,13 +66,11 @@ Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar ban
 
 | File | Role |
 |---|---|
-| `manifest.json` | Chrome Manifest V3 configuration (`storage`, `declarativeNetRequest`) |
+| `manifest.json` | Chrome Manifest V3 configuration (`storage`) |
 | `manifest.firefox.json` | Firefox Desktop (`gecko >= 128.0`) MV3 manifest |
 | `scripts/build.ps1` | Packages clean Chrome `.zip` and Firefox `.zip` / `.xpi` builds |
-| `rules.json` | Native MV3 network blocking rules for YouTube & Google ad endpoints |
-| `inject.js` | `MAIN`-world script sanitizing `ytInitialPlayerResponse`, `ytInitialData`, `fetch`, and `JSON.parse` |
-| `content.js` | YouTube SPA watcher, SponsorBlock segment skipper, timeline markers, and ad fallback |
-| `background.js` | Service worker managing SponsorBlock SHA-256 caching, stats, and dynamic ruleset toggles |
+| `content.js` | YouTube SPA watcher, SponsorBlock segment skipper, timeline markers, and safe ad skipper |
+| `background.js` | Service worker managing SponsorBlock SHA-256 caching, stats, and GitHub update checker |
 | `styles.css` | CSS rules hiding sidebar/feed/companion ad slots and rendering timeline markers/toasts |
 | `popup.*` | Extension popup dashboard with live detected segments, category filters, and stats |
 

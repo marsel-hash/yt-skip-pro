@@ -130,22 +130,6 @@ async function checkForUpdates(force = false) {
   return inflightUpdateCheck;
 }
 
-async function syncAdblockRuleset() {
-  try {
-    const { enabled, blockYoutubeAds } = await chrome.storage.sync.get({
-      enabled: true,
-      blockYoutubeAds: true
-    });
-    const active = Boolean(enabled && blockYoutubeAds);
-    await chrome.declarativeNetRequest.updateEnabledRulesets({
-      enableRulesetIds: active ? ["adblock_rules"] : [],
-      disableRulesetIds: active ? [] : ["adblock_rules"]
-    });
-  } catch {
-    // Ignore if declarativeNetRequest API is unavailable
-  }
-}
-
 chrome.runtime.onInstalled.addListener(async () => {
   const existingSync = await chrome.storage.sync.get(null);
   const mergedSettings = {
@@ -165,19 +149,11 @@ chrome.runtime.onInstalled.addListener(async () => {
   if (typeof existingLocal.segmentsSkipped !== "number") {
     await chrome.storage.local.set(DEFAULT_STATS);
   }
-  await syncAdblockRuleset();
   checkForUpdates(true);
 });
 
 chrome.runtime.onStartup.addListener(() => {
-  syncAdblockRuleset();
   checkForUpdates(false);
-});
-
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === "sync" && (changes.enabled || changes.blockYoutubeAds)) {
-    syncAdblockRuleset();
-  }
 });
 
 async function sha256Prefix(text, length = 4) {

@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "1.3.0"
+    [string]$Version = "1.4.3"
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,8 +11,6 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $commonFiles = @(
-    "rules.json",
-    "inject.js",
     "background.js",
     "content.js",
     "styles.css",

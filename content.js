@@ -57,6 +57,7 @@
   let adCountedInSession = false;
   let preAdMuted = false;
   let preAdPlaybackRate = 1;
+  let lastSeekedAdDuration = null;
 
   function getEnabledCategories() {
     return Object.entries(settings.categories || {})
@@ -92,24 +93,6 @@
 
     root.classList.toggle("ytps-hide-ads", hideBannerAds);
     root.classList.toggle("ytps-block-player-ads", blockPlayerAds);
-
-    try {
-      localStorage.setItem(
-        "ytps_prefs",
-        JSON.stringify({ blockPlayerAds, hideBannerAds })
-      );
-    } catch {
-      // Ignore storage quota or sandbox errors
-    }
-
-    window.postMessage(
-      {
-        source: "ytps-config",
-        blockPlayerAds,
-        hideBannerAds
-      },
-      "*"
-    );
   }
 
   function updateBadge(text, color = "#e11d48") {
@@ -411,6 +394,7 @@
       if (!inAdSession) {
         inAdSession = true;
         adCountedInSession = false;
+        lastSeekedAdDuration = null;
         if (video) {
           preAdMuted = video.muted;
           preAdPlaybackRate =
@@ -430,13 +414,23 @@
         }
       }
 
-      // Mute & fast-forward / seek to end if ad is still playing
+      // Mute ad audio; fast-skip safely only in Silent Fast-Skip mode
       if (video) {
         video.muted = true;
-        if (!clickedSkip && Number.isFinite(video.duration) && video.duration > 0) {
-          if (video.currentTime < video.duration - 0.2) {
+        if (settings.blockYoutubeAds && !clickedSkip) {
+          const canSeekAd =
+            Number.isFinite(video.duration) &&
+            video.duration > 0.4 &&
+            video.duration <= 300 &&
+            video.readyState >= 2 &&
+            video.seekable &&
+            video.seekable.length > 0;
+
+          if (canSeekAd && lastSeekedAdDuration !== video.duration && video.currentTime < video.duration - 0.25) {
+            lastSeekedAdDuration = video.duration;
             try {
-              video.currentTime = Math.max(0, video.duration - 0.1);
+              const seekEnd = video.seekable.end(video.seekable.length - 1);
+              video.currentTime = Math.max(0, Math.min(video.duration - 0.05, seekEnd));
             } catch {
               // Fallback to high playbackRate
             }
@@ -476,6 +470,7 @@
       }
       inAdSession = false;
       adCountedInSession = false;
+      lastSeekedAdDuration = null;
       renderProgressMarkers();
     }
   }

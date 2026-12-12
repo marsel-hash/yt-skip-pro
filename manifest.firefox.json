@@ -2,11 +2,10 @@
   "manifest_version": 3,
   "name": "YT Auto Skip Sponsor & Ads",
   "short_name": "YT Skip Pro",
-  "version": "1.4.2",
-  "description": "Block YouTube ads before they play and automatically skip in-video sponsors, self-promotions, intros/outros, and interaction reminders.",
+  "version": "1.4.3",
+  "description": "Automatically skip YouTube ads without triggering anti-adblock detection, hide sidebar promos, and skip in-video sponsors via SponsorBlock.",
   "permissions": [
-    "storage",
-    "declarativeNetRequest"
+    "storage"
   ],
   "host_permissions": [
     "https://www.youtube.com/*",
@@ -14,32 +13,12 @@
     "https://sponsor.ajay.app/*",
     "https://api.github.com/*"
   ],
-  "declarative_net_request": {
-    "rule_resources": [
-      {
-        "id": "adblock_rules",
-        "enabled": true,
-        "path": "rules.json"
-      }
-    ]
-  },
   "background": {
     "scripts": [
       "background.js"
     ]
   },
   "content_scripts": [
-    {
-      "matches": [
-        "https://www.youtube.com/*",
-        "https://m.youtube.com/*"
-      ],
-      "js": [
-        "inject.js"
-      ],
-      "run_at": "document_start",
-      "world": "MAIN"
-    },
     {
       "matches": [
         "https://www.youtube.com/*",
