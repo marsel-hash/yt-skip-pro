@@ -236,7 +236,69 @@
   hookGlobalProperty("ytInitialPlayerResponse");
   hookGlobalProperty("ytInitialData");
 
-  // Patch Response.prototype.json (preserves native Response.url, headers, status)
+  const AD_HINT_RE = /"adPlacements"|"playerAds"|"adSlots"|"adSlotRenderer"|"engagement-panel-ads"|"bkaEnforcementMessageViewModel"/;
+  const origJsonParse = JSON.parse;
+
+  // Patch window.fetch cleanly for YouTube API endpoints (handles ReadableStream/text/json)
+  // while preserving Response.url, Response.type, Response.redirected, and valid Headers.
+  const origFetch = window.fetch;
+  if (typeof origFetch === "function") {
+    const TARGET_ENDPOINTS = [
+      "/youtubei/v1/player",
+      "/youtubei/v1/next",
+      "/youtubei/v1/watch",
+      "/youtubei/v1/browse",
+      "/youtubei/v1/search",
+      "/youtubei/v1/reel/"
+    ];
+
+    const patchedFetch = async function fetch(...args) {
+      const response = await origFetch.apply(this, args);
+      if (!blockPlayerAds && !hideBannerAds) return response;
+
+      try {
+        const reqUrl = typeof args[0] === "string" ? args[0] : args[0]?.url || "";
+        const isTarget = TARGET_ENDPOINTS.some((ep) => reqUrl.includes(ep));
+        if (!isTarget || !response.ok) return response;
+
+        const ctype = response.headers.get("content-type") || "";
+        if (!ctype.includes("application/json")) return response;
+
+        const rawText = await response.clone().text();
+        if (!AD_HINT_RE.test(rawText)) {
+          return response;
+        }
+
+        const json = origJsonParse(rawText);
+        sanitizePayload(json);
+
+        const cleanHeaders = new Headers(response.headers);
+        cleanHeaders.delete("content-length");
+        cleanHeaders.delete("content-encoding");
+
+        const newRes = new Response(JSON.stringify(json), {
+          status: response.status,
+          statusText: response.statusText,
+          headers: cleanHeaders
+        });
+
+        Object.defineProperties(newRes, {
+          url: { value: response.url, configurable: true },
+          type: { value: response.type, configurable: true },
+          redirected: { value: response.redirected, configurable: true }
+        });
+
+        return newRes;
+      } catch {
+        return response;
+      }
+    };
+
+    nativeToStringMap.set(patchedFetch, "function fetch() { [native code] }");
+    window.fetch = patchedFetch;
+  }
+
+  // Patch Response.prototype.json as secondary safety net
   const origResponseJson = Response.prototype.json;
   if (typeof origResponseJson === "function") {
     const patchedResponseJson = async function json() {
@@ -258,9 +320,7 @@
     Response.prototype.json = patchedResponseJson;
   }
 
-  // Guarded JSON.parse (only inspects strings containing YouTube ad markers)
-  const origJsonParse = JSON.parse;
-  const AD_HINT_RE = /"adPlacements"|"playerAds"|"adSlots"|"adSlotRenderer"|"engagement-panel-ads"|"bkaEnforcementMessageViewModel"/;
+  // Guarded JSON.parse (catches XHR & inline scripts without touching non-ad payloads)
   const patchedJsonParse = function parse(...args) {
     const parsed = origJsonParse.apply(this, args);
     if (

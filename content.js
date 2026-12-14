@@ -49,6 +49,8 @@
   let preMuteState = null;
 
   let trackedVideo = null;
+  let trackedPlayer = null;
+  let playerClassObserver = null;
   let toastTimeout = null;
   let lastUrl = location.href;
 
@@ -495,13 +497,34 @@
 
   function bindVideoListeners() {
     const video = getVideoElement();
-    if (!video || video === trackedVideo) return;
+    if (video && video !== trackedVideo) {
+      trackedVideo = video;
+      video.addEventListener("timeupdate", checkAndSkipSegments);
+      video.addEventListener("seeking", checkAndSkipSegments);
+      video.addEventListener("loadedmetadata", renderProgressMarkers);
+      video.addEventListener("durationchange", renderProgressMarkers);
+      video.addEventListener("loadeddata", handleYouTubeAds);
+      video.addEventListener("canplay", handleYouTubeAds);
+    }
 
-    trackedVideo = video;
-    video.addEventListener("timeupdate", checkAndSkipSegments);
-    video.addEventListener("seeking", checkAndSkipSegments);
-    video.addEventListener("loadedmetadata", renderProgressMarkers);
-    video.addEventListener("durationchange", renderProgressMarkers);
+    const player = getPlayerContainer();
+    if (player && player !== trackedPlayer) {
+      trackedPlayer = player;
+      if (playerClassObserver) {
+        playerClassObserver.disconnect();
+      }
+      playerClassObserver = new MutationObserver(() => {
+        if (settings.enabled && (settings.skipYoutubeAds || settings.blockYoutubeAds)) {
+          if (isAdPlaying(player)) {
+            handleYouTubeAds();
+          }
+        }
+      });
+      playerClassObserver.observe(player, {
+        attributes: true,
+        attributeFilter: ["class"]
+      });
+    }
   }
 
   async function loadSegmentsForVideo(videoId, forceRefresh = false) {
@@ -585,6 +608,15 @@
       handleYouTubeAds();
       checkAndSkipSegments();
 
+      if (settings.enabled && settings.hideAdBanners) {
+        const adPanels = document.querySelectorAll(
+          'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"], ytd-ads-engagement-panel-content-renderer'
+        );
+        for (const el of adPanels) {
+          el.style.setProperty("display", "none", "important");
+        }
+      }
+
       // Re-render markers if YouTube cleared progress bar children
       if (
         currentSegments.length > 0 &&
@@ -597,43 +629,6 @@
         renderProgressMarkers();
       }
     }, 250);
-
-    // Watch DOM and player class attribute for immediate ad suppression
-    const observer = new MutationObserver(() => {
-      if (settings.enabled && (settings.skipYoutubeAds || settings.blockYoutubeAds)) {
-        dismissEnforcementDialog();
-        const player = getPlayerContainer();
-        if (isAdPlaying(player)) {
-          handleYouTubeAds();
-        }
-      }
-      if (settings.enabled && settings.hideAdBanners) {
-        const adPanels = document.querySelectorAll(
-          'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"], ytd-ads-engagement-panel-content-renderer'
-        );
-        for (const el of adPanels) {
-          el.style.setProperty("display", "none", "important");
-        }
-      }
-    });
-
-    const attachObserver = () => {
-      const target = document.body || document.documentElement;
-      if (target) {
-        observer.observe(target, {
-          childList: true,
-          subtree: true,
-          attributes: true,
-          attributeFilter: ["class"]
-        });
-      }
-    };
-
-    if (document.body) {
-      attachObserver();
-    } else {
-      window.addEventListener("DOMContentLoaded", attachObserver, { once: true });
-    }
   }
 
   async function checkUpdateNotice() {

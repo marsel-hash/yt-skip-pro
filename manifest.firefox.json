@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "YT Auto Skip Sponsor & Ads",
   "short_name": "YT Skip Pro",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Stealth YouTube AdBlock (Brave-style json-prune) or Skip-Only mode, sidebar promo removal, and SponsorBlock auto-skip.",
   "permissions": [
     "storage"
