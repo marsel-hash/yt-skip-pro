@@ -24,13 +24,13 @@
 
 ## Why YT Skip Pro?
 
-Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar banners, and a 60-second sponsor read. **YT Skip Pro** combines **anti-detection ad skipping** (Silent Fast-Skip or Gentle Skip-Only) with **privacy-preserving SponsorBlock skipping** for **Chrome** and **Firefox Desktop**.
+Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar banners, and a 60-second sponsor read. **YT Skip Pro** combines a **Brave/uBO-style stealth AdBlock** (or **Skip-Only** mode) with **privacy-preserving SponsorBlock skipping** for **Chrome** and **Firefox Desktop**.
 
 ## Key Features
 
-- **Anti-Detection Ad Skipping (Zero Playback Crashes)**
-  - **Silent Fast-Skip Ads (Hide & 16x)**: Mutes ads, hides ad overlays, safely fast-forwards within buffered seekable bounds, and auto-clicks Skip without hooking `JSON.parse` / `fetch` or blocking ad ping probes — preventing YouTube's anti-adblock error (`282054944`).
-  - **Skip YouTube Ads Only (Gentle)**: Mutually exclusive creator-friendly mode that leaves ad streams untouched, mutes audio, and clicks Skip as soon as available.
+- **Stealth AdBlock or Skip-Only Mode (Mutually Exclusive)**
+  - **Block YouTube Ads (AdBlock)**: Uses `MAIN`-world surgical `json-prune` (`Response.prototype.json`, guarded `JSON.parse`, and chained `ytInitialPlayerResponse` / `ytInitialData`) with native `Function.prototype.toString` masking — stripping `adPlacements`, `playerAds`, `adSlots`, and enforcement modals without breaking `Response.url` or tripping `ERR_BLOCKED_BY_CLIENT` probes.
+  - **Skip YouTube Ads Only (No Block)**: Mutually exclusive creator-friendly mode that lets YouTube load ads normally, mutes audio, and clicks Skip as soon as available.
 - **Clean Sidebar & Feed Experience**
   - Removes top-right sidebar sponsored panels (above Live Chat / Up Next), feed ads, search promos, companion cards, and YouTube Premium promo popups.
 - **Auto-Skip In-Video Sponsors & Promos**
@@ -69,7 +69,8 @@ Watching a 10-minute video shouldn't start with double pre-roll ads, sidebar ban
 | `manifest.json` | Chrome Manifest V3 configuration (`storage`) |
 | `manifest.firefox.json` | Firefox Desktop (`gecko >= 128.0`) MV3 manifest |
 | `scripts/build.ps1` | Packages clean Chrome `.zip` and Firefox `.zip` / `.xpi` builds |
-| `content.js` | YouTube SPA watcher, SponsorBlock segment skipper, timeline markers, and safe ad skipper |
+| `inject.js` | `MAIN`-world Brave/uBO-style `json-prune` sanitizer (`Response.prototype.json`, guarded `JSON.parse`, `toString` masking) |
+| `content.js` | YouTube SPA watcher, SponsorBlock segment skipper, timeline markers, and safe ad-skip fallback |
 | `background.js` | Service worker managing SponsorBlock SHA-256 caching, stats, and GitHub update checker |
 | `styles.css` | CSS rules hiding sidebar/feed/companion ad slots and rendering timeline markers/toasts |
 | `popup.*` | Extension popup dashboard with live detected segments, category filters, and stats |

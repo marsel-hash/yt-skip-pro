@@ -93,6 +93,24 @@
 
     root.classList.toggle("ytps-hide-ads", hideBannerAds);
     root.classList.toggle("ytps-block-player-ads", blockPlayerAds);
+
+    try {
+      localStorage.setItem(
+        "ytps_prefs",
+        JSON.stringify({ blockPlayerAds, hideBannerAds })
+      );
+    } catch {
+      // Ignore storage quota or sandbox errors
+    }
+
+    window.postMessage(
+      {
+        source: "ytps-config",
+        blockPlayerAds,
+        hideBannerAds
+      },
+      "*"
+    );
   }
 
   function updateBadge(text, color = "#e11d48") {
